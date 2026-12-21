@@ -50,7 +50,7 @@ const AIChatbot = () => {
   const [messages, setMessages] = useState([
     {
       id: 1,
-      text: "Hi! I'm ChadGPT, Lance's AI assistant. I can help you learn about his skills, experience, and projects. What would you like to know?",
+      text: "Hi! I'm ChadGPT, Lance's assistant. I can help you learn about his skills, experience, and projects. What would you like to know?",
       sender: "bot",
       timestamp: new Date(),
     },
@@ -211,7 +211,7 @@ const AIChatbot = () => {
               alt="Lance's Icon"
               className="chatbot-icon"
             />
-            <Typography variant="h6">Lance's AI Assistant</Typography>
+            <Typography variant="h6">Lance's Assistant</Typography>
           </Box>
           <IconButton onClick={handleCloseChat} sx={{ color: "white" }}>
             <CloseIcon />

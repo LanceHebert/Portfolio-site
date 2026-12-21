@@ -115,7 +115,7 @@ describe("AIChatbot Component", () => {
 
   test("sends message when send button is clicked", async () => {
     mockSendMessageToLLM.mockResolvedValue(
-      "Hello! I am Lance's AI assistant. How can I help you today?"
+      "Hello! I am Lance's assistant. How can I help you today?"
     );
 
     render(<AIChatbot />);
@@ -141,7 +141,7 @@ describe("AIChatbot Component", () => {
     // Check if the response is displayed
     await waitFor(() => {
       expect(
-        screen.getByText(/Hello! I am Lance's AI assistant/)
+        screen.getByText(/Hello! I am Lance's assistant/)
       ).toBeInTheDocument();
     });
   });
