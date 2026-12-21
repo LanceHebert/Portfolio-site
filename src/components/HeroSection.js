@@ -1,14 +1,13 @@
 import { Parallax } from "react-parallax";
-import SynthBG from "../images/japansynth.jpeg";
 import React from "react";
 
 const HeroSection = React.memo(() => (
-  <Parallax className="image" bgImage={SynthBG} strength={800}>
+  <Parallax className="image" bgImage="/images/japansynth.webp" strength={800}>
     <div className="content" id="home">
       <p>
         <span className="img-txt neonTextY">
-          Software <br />
-          Engineer
+          Clinician <br />
+          &amp; Technologist
         </span>{" "}
         <br /> <span className="titleName neonTextG">Lance Hebert</span>
       </p>

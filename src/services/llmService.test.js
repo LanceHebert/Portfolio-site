@@ -66,9 +66,9 @@ describe("llmService", () => {
 
       const result = await sendMessageToLLM("Tell me about your experience");
 
-      expect(result).toContain("Software Engineer");
-      expect(result).toContain("React");
-      expect(result).toContain("Rails");
+      expect(result).toContain("AlayaCare");
+      expect(result).toContain("Senior Implementation Specialist");
+      expect(result).toContain("Physical Therapist");
     });
 
     test("should return simulated response for skills questions", async () => {
@@ -76,7 +76,7 @@ describe("llmService", () => {
 
       const result = await sendMessageToLLM("What are your technical skills?");
 
-      expect(result).toContain("Technical Skills");
+      expect(result).toContain("Core Skills");
       expect(result).toContain("Ruby");
       expect(result).toContain("JavaScript");
     });
@@ -119,7 +119,7 @@ describe("llmService", () => {
       const result = await sendMessageToLLM("Can I see your resume?");
 
       expect(result).toContain("resume");
-      expect(result).toContain("drive.google.com");
+      expect(result).toContain("/Lance-Hebert-Resume.pdf");
     });
 
     test("should return default response for unknown questions", async () => {

@@ -62,7 +62,7 @@ const ResponsiveAppBar = React.memo(() => {
           <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
             <IconButton
               size="large"
-              aria-label="account of current user"
+              aria-label="Open navigation menu"
               aria-controls="menu-appbar"
               aria-haspopup="true"
               onClick={handleOpenNavMenu}
@@ -98,6 +98,7 @@ const ResponsiveAppBar = React.memo(() => {
                   <Link
                     activeClass="active"
                     to={page}
+                    href={`#${page}`}
                     spy={true}
                     smooth={true}
                     offset={getScrollOffset(page)}
@@ -120,6 +121,7 @@ const ResponsiveAppBar = React.memo(() => {
                 <Link
                   activeClass="active"
                   to={page}
+                    href={`#${page}`}
                   spy={true}
                   smooth={true}
                   offset={getScrollOffset(page)}

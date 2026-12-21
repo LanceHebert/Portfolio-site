@@ -74,3 +74,8 @@
   for = "*.ttf"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable" 
+
+[[headers]]
+  for = "*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -14,9 +14,9 @@ export function updateResumeContent(content) {
 // Simulated responses (fallback)
 const SIMULATED_RESPONSES = {
   experience:
-    "Lance is a Software Engineer with experience in full-stack development. He specializes in React, Ruby on Rails, and modern web technologies. He's passionate about creating user-friendly applications and has worked on various projects including web applications, APIs, and mobile development.",
+    "Lance is a healthcare technology professional with a Doctor of Physical Therapy and a software development background.\n\n- AlayaCare (Mar 2026 - Present): Senior Implementation Specialist, configuring home care software for US agencies and leading implementations from discovery through go-live\n- VOGLIO Marketing (Aug 2022 - Jul 2025): Web Developer, then Implementation and Workflow Configuration Specialist (Web Developer II), working with Contentful, JavaScript, and Ruby on Rails\n- Physical Therapist (2015 - 2020): Multiple providers in WA and TX, including home health",
   skills:
-    "Lance's Technical Skills:\n\n- Languages: Ruby, JavaScript\n- Frameworks: Bootstrap, Rails, React, HTML5\n- Database Management: PostgreSQL, SQLite\n- Testing & Workflow: Git, Postman\n\nHe's particularly strong in React development and enjoys working with modern frontend technologies!",
+    "Lance's Core Skills:\n\n- Healthcare: Home health operations, PDGM, plans of care, clinical documentation, HIPAA\n- Systems and Implementation: Workflow and forms configuration, requirements gathering, UAT, data mapping and validation, user training\n- Technical: SQL, REST APIs, Postman, JavaScript, Ruby on Rails, React, HTML/CSS, Contentful, WCAG 2.1 accessibility\n- Tools: Jira, Confluence, Asana, Excel, Google Workspace, Git",
   projects:
     "Lance has built several impressive projects:\n\n1. Pain Point - Physical therapy exercise plan app with results tracking\n2. Duelist - Character creation app with stats and randomized equipment\n3. Poddr - Podcast recommendation app using Spotify API\n\nAll projects showcase his full-stack development skills with React and Rails!",
   contact:
@@ -24,7 +24,7 @@ const SIMULATED_RESPONSES = {
   interests:
     "Lance is passionate about:\n\n- Web3/cryptocurrencies/blockchain technology\n- Health hacking and biohacking\n- Augmented reality and emerging tech\n- Creating innovative software solutions\n\nHe loves exploring cutting-edge technologies and applying them to real-world problems!",
   resume:
-    "You can view Lance's resume here:\nhttps://drive.google.com/file/d/1ta1tvFi7rmJWRb66UlDODxXjv0r6T9ga/view?usp=drive_link\n\nIt includes his full work experience, technical skills, and project details!",
+    "You can view Lance's resume here:\nhttps://www.lance-hebert.com/Lance-Hebert-Resume.pdf\n\nIt includes his work experience, core skills, education, and certifications!",
   default:
     "Hi! I'm Lance's AI assistant. I can help you learn about his professional background! You can ask me about:\n\n- Experience & Work History\n- Technical Skills & Technologies\n- Projects & Portfolio\n- Contact Information & Social Links\n- Education & Background\n- Interests & Passions\n- Resume & CV\n\nWhat would you like to know about Lance?",
 };
@@ -69,18 +69,19 @@ function getSimulatedResponse(message) {
 
   const lowerMessage = message.toLowerCase();
 
-  if (lowerMessage.includes("experience") || lowerMessage.includes("work")) {
+  // Check projects first: "What projects have you worked on?" also contains "work"
+  if (lowerMessage.includes("projects") || lowerMessage.includes("portfolio")) {
+    return SIMULATED_RESPONSES.projects;
+  } else if (
+    lowerMessage.includes("experience") ||
+    lowerMessage.includes("work")
+  ) {
     return SIMULATED_RESPONSES.experience;
   } else if (
     lowerMessage.includes("skills") ||
     lowerMessage.includes("technologies")
   ) {
     return SIMULATED_RESPONSES.skills;
-  } else if (
-    lowerMessage.includes("projects") ||
-    lowerMessage.includes("portfolio")
-  ) {
-    return SIMULATED_RESPONSES.projects;
   } else if (
     lowerMessage.includes("contact") ||
     lowerMessage.includes("email") ||

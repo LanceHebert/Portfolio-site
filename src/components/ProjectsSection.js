@@ -1,5 +1,5 @@
 import { Parallax } from "react-parallax";
-import SynthHD from "../images/synthHD.jpeg";
+import SynthHD from "../images/synthHD.webp";
 import React, { useState, useEffect } from "react";
 import ScrollAnimation from "./ScrollAnimation";
 import { IconButton } from "@mui/material";
@@ -21,7 +21,7 @@ const ProjectsSection = React.memo(() => {
     },
     {
       name: "Pain Point",
-      image: "../images/painPoint.png",
+      image: "../images/painPoint.webp",
       description:
         "App allows user to pick physical therapist exercise plan and stores results.",
       codeLink: "https://github.com/LanceHebert/pain_point",
@@ -29,7 +29,7 @@ const ProjectsSection = React.memo(() => {
     },
     {
       name: "Duelist",
-      image: "../images/duelist.png",
+      image: "../images/duelist.webp",
       description:
         "App allows User to create/save character with stats and randomized equipment",
       codeLink:
@@ -38,7 +38,7 @@ const ProjectsSection = React.memo(() => {
     },
     {
       name: "Poddr",
-      image: "../images/poddr.png",
+      image: "../images/poddr.webp",
       description:
         "App allows user to search through Spotify API and like displayed podcast episodes",
       codeLink: "https://github.com/LanceHebert/Podcast-Recommender-Project-2",
@@ -122,7 +122,7 @@ const ProjectsSection = React.memo(() => {
   };
 
   return (
-    <Parallax className="image" bgImage={SynthHD} strength={800}>
+    <Parallax className="image" bgImage={SynthHD} strength={800} lazy>
       <div className="section-header">
         <span className="img-txt AboutTitle" id="projects">
           Projects
@@ -132,6 +132,7 @@ const ProjectsSection = React.memo(() => {
             {/* Navigation Arrows */}
             <IconButton
               onClick={prevProject}
+              aria-label="Previous project"
               className="jukebox-nav-button jukebox-nav-left"
             >
               <ChevronLeft />
@@ -139,6 +140,7 @@ const ProjectsSection = React.memo(() => {
 
             <IconButton
               onClick={nextProject}
+              aria-label="Next project"
               className="jukebox-nav-button jukebox-nav-right"
             >
               <ChevronRight />
@@ -161,6 +163,7 @@ const ProjectsSection = React.memo(() => {
                     <img
                       className="jukebox-project-image"
                       src={project.image}
+                      loading="lazy"
                       alt={`project ${project.name}`}
                     />
                   </div>
@@ -202,9 +205,10 @@ const ProjectsSection = React.memo(() => {
 
             {/* Jukebox Indicators */}
             <div className="jukebox-indicators">
-              {projects.map((_, index) => (
+              {projects.map((project, index) => (
                 <button
                   key={index}
+                  aria-label={`Show ${project.name}`}
                   className={`jukebox-indicator ${
                     index === currentProject ? "active" : ""
                   }`}

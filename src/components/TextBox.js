@@ -13,6 +13,7 @@ const TextBox = React.memo(() => {
     <a
       className="AboutIcon"
       href="https://medium.com/@LanceHebert"
+      aria-label="Lance Hebert on Medium"
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -23,6 +24,7 @@ const TextBox = React.memo(() => {
     <a
       className="AboutIcon"
       href="https://www.linkedin.com/in/lance-hebert/"
+      aria-label="Lance Hebert on LinkedIn"
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -33,6 +35,7 @@ const TextBox = React.memo(() => {
     <a
       className="AboutIcon"
       href="https://github.com/LanceHebert"
+      aria-label="Lance Hebert on GitHub"
       target="_blank"
       rel="noopener noreferrer"
     >
@@ -49,7 +52,7 @@ const TextBox = React.memo(() => {
               <ScrollAnimation className="fade-in-left">
                 <img
                   className="pfp layer"
-                  src="../images/Lance-Hebert.png"
+                  src="../images/Lance-Hebert.webp"
                   alt="Lance Hebert Profile"
                 />
               </ScrollAnimation>
@@ -57,7 +60,7 @@ const TextBox = React.memo(() => {
             <div className="row">
               <ScrollAnimation className="fade-in-left">
                 <a
-                  href="https://drive.google.com/file/d/1ta1tvFi7rmJWRb66UlDODxXjv0r6T9ga/view?usp=drive_link"
+                  href="/Lance-Hebert-Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -73,25 +76,22 @@ const TextBox = React.memo(() => {
 
             <p className="AboutText">
               <ScrollAnimation className="fade-in-left">
-                Hi, I'm Lance Hebert. The "Pandemic Pivot" took me from
-                practicing physical therapy to 3+ years as a full-time software
-                engineer on-staff at a fast-paced digital marketing agency. I
-                built accessible, high-performance Rails & React apps, raising
-                Lighthouse scores from the 40s into the 90s, shaving 40 points
-                off PageSpeed Insights, and mentoring junior devs on WCAG 2.1 AA
-                and headless-CMS best practices.
+                Hi, I'm Lance Hebert. I speak both "doctor" and "developer." I'm
+                a Doctor of Physical Therapy who spent five years treating
+                patients, including in home health, before the "Pandemic Pivot"
+                took me into software. Today I work in health tech at AlayaCare,
+                turning the way care teams actually work into systems that
+                support them.
               </ScrollAnimation>
               <br />
               <br />
               <ScrollAnimation className="fade-in-left">
-                Now I'm transitioning into project management, leveraging my
-                technical background and healthcare experience to bridge the gap
-                between development teams and business objectives. My experience
-                in leadership, empathy, and attention to detail from both
-                healthcare and engineering roles positions me well to drive
-                cross-functional collaboration and deliver strategic value.
-                Off-hours you'll find me on the ice playing hockey,
-                experimenting with AI/Web3/AR projects, or leveling up in PC
+                I like getting to the bottom of how a workflow really runs, then
+                making the software fit it: gathering requirements, configuring
+                and testing systems, and checking that the data is right before
+                anyone relies on it. When something is broken, I'd rather build
+                the fix than complain about it. Off-hours you'll find me playing
+                ice hockey, experimenting with AI projects, or leveling up in PC
                 games.
               </ScrollAnimation>
             </p>

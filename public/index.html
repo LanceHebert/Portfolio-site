@@ -5,14 +5,13 @@
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Lance Hebert's Portfolio Site" />
+    <meta name="description" content="Lance Hebert bridges clinical care and technology, with a Doctor of Physical Therapy and a background in healthcare systems and software development." />
 
     <!-- Security Headers -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://kit.fontawesome.com https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://portfolio-ai-backend-production-1fa0.up.railway.app;"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://portfolio-ai-backend-production-1fa0.up.railway.app;"
     />
-    <meta http-equiv="X-Frame-Options" content="DENY" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
     <meta
@@ -24,26 +23,7 @@
       content="camera=(), microphone=(), geolocation=()"
     />
 
-    <!-- Preload critical resources -->
-    <link
-      rel="preload"
-      href="%PUBLIC_URL%/fonts/Streamster.ttf"
-      as="font"
-      type="font/ttf"
-      crossorigin
-    />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-    <link rel="dns-prefetch" href="https://kit.fontawesome.com" />
 
-    <script
-      src="https://kit.fontawesome.com/315d18deb6.js"
-      crossorigin="anonymous"
-      defer
-    ></script>
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -67,6 +47,26 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
+    <!-- Load the first screen's background and font right away -->
+    <link
+      rel="preload"
+      href="%PUBLIC_URL%/images/japansynth.webp"
+      as="image"
+      type="image/webp"
+    />
+    <link
+      rel="preload"
+      href="%PUBLIC_URL%/fonts/Streamster.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <style>
+      @font-face {
+        font-family: Streamster;
+        src: url("%PUBLIC_URL%/fonts/Streamster.ttf") format("truetype");
+      }
+    </style>
     <title>Lance Hebert</title>
   </head>
   <body>

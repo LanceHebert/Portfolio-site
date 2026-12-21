@@ -1,6 +1,6 @@
-# Lance Hebert - Software Engineer Portfolio
+# Lance Hebert - Healthcare Technology Portfolio
 
-A modern, responsive portfolio website showcasing full-stack development skills with React, Ruby on Rails, and AI integration.
+A responsive portfolio website for Lance Hebert, a healthcare technology professional with a Doctor of Physical Therapy and a software development background. Built with React and an AI chatbot.
 
 ## 🚀 Features
 
