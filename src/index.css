@@ -1344,6 +1344,7 @@ a.projectLinkText {
 /* AIChatbot component - messages area */
 .chatbot-messages-area {
   flex: 1;
+  min-height: 0;
   overflow: auto;
   padding: 16px;
   background: #000000;
@@ -1359,6 +1360,10 @@ a.projectLinkText {
 
 .chatbot-message-container.bot {
   justify-content: flex-start;
+}
+
+.chatbot-message-container.bot .chatbot-message-wrapper {
+  max-width: 100%;
 }
 
 /* AIChatbot component - message wrapper */
@@ -1401,6 +1406,12 @@ a.projectLinkText {
 /* AIChatbot component - message text */
 .chatbot-message-text {
   white-space: pre-line;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.chatbot-message-text a {
+  color: inherit;
 }
 
 .chatbot-message-text.user {

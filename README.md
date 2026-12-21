@@ -5,7 +5,7 @@ A responsive portfolio website for Lance Hebert, a healthcare technology profess
 ## 🚀 Features
 
 - **Interactive Jukebox Carousel** - Dynamic project showcase with layered stacking effects
-- **AI-Powered Chatbot** - Intelligent assistant using OpenAI GPT-3.5-turbo with cost optimization
+- **Portfolio Chatbot** - Answers visitor questions from prepared answers in `src/services/chatAnswers.js`
 - **Synthwave Aesthetic** - Modern neon design with parallax scrolling effects
 - **Responsive Design** - Optimized for all devices and screen sizes
 - **Performance Optimized** - Production-ready with security headers and caching
@@ -18,14 +18,7 @@ A responsive portfolio website for Lance Hebert, a healthcare technology profess
 - **React Parallax** - Smooth scrolling effects
 - **FontAwesome** - Icon library integration
 
-### Backend & AI
-- **Node.js/Express** - RESTful API with comprehensive security
-- **OpenAI GPT-3.5-turbo** - Intelligent chatbot responses
-- **Railway** - Production deployment and hosting
-- **Rate Limiting** - API protection and cost management
-
 ### Security & Performance
-- **Helmet.js** - Security middleware and headers
 - **Content Security Policy** - XSS and injection protection
 - **Input Validation** - Sanitized user inputs
 - **Production Optimizations** - Source maps disabled, compression enabled

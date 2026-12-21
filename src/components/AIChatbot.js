@@ -26,6 +26,26 @@ import {
 } from "@mui/icons-material";
 import { sendMessageToLLM } from "../services/llmService";
 
+// Turn web and email addresses in a message into links
+const LINK = /(https?:\/\/[^\s]+|[\w.]+@[\w.]+\.\w+)/;
+const withLinks = (text) =>
+  text.split(LINK).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const url = part.replace(/[.,]$/, "");
+    return (
+      <React.Fragment key={i}>
+        <a
+          href={url.startsWith("http") ? url : `mailto:${url}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {url.replace(/^https:\/\/(www\.)?|\/$/g, "")}
+        </a>
+        {part.slice(url.length)}
+      </React.Fragment>
+    );
+  });
+
 const AIChatbot = () => {
   const [messages, setMessages] = useState([
     {
@@ -38,17 +58,18 @@ const AIChatbot = () => {
   const [inputMessage, setInputMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const messagesEndRef = useRef(null);
+  const latestMessageRef = useRef(null);
 
-  const scrollToBottom = useCallback(() => {
-    if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: "auto" });
+  const scrollToLatest = useCallback(() => {
+    if (latestMessageRef.current) {
+      // Show the start of the newest message, so long answers read from the top
+      latestMessageRef.current.scrollIntoView({ block: "start" });
     }
   }, []);
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages, scrollToBottom]);
+    scrollToLatest();
+  }, [messages, scrollToLatest]);
 
   const handleAIResponse = useCallback(async (message) => {
     try {
@@ -200,9 +221,10 @@ const AIChatbot = () => {
         <DialogContent className="chatbot-dialog-content">
           {/* Messages Area */}
           <Box className="chatbot-messages-area">
-            {messages.map((message) => (
+            {messages.map((message, i) => (
               <Box
                 key={message.id}
+                ref={i === messages.length - 1 ? latestMessageRef : null}
                 className={`chatbot-message-container ${message.sender}`}
               >
                 <Box className="chatbot-message-wrapper">
@@ -220,7 +242,9 @@ const AIChatbot = () => {
                       variant="body2"
                       className={`chatbot-message-text ${message.sender}`}
                     >
-                      {message.text}
+                      {message.sender === "bot"
+                        ? withLinks(message.text)
+                        : message.text}
                     </Typography>
                     <Typography variant="caption" sx={{ opacity: 0.7 }}>
                       {message.timestamp.toLocaleTimeString()}
@@ -281,7 +305,6 @@ const AIChatbot = () => {
                 </Box>
               </Box>
             )}
-            <div ref={messagesEndRef} />
           </Box>
 
           {/* Input Area */}

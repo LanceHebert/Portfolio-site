@@ -12,7 +12,11 @@ jest.mock("../services/llmService", () => ({
 // Mock Material-UI components
 jest.mock("@mui/material", () => ({
   ...jest.requireActual("@mui/material"),
-  Box: ({ children, ...props }) => <div {...props}>{children}</div>,
+  Box: require("react").forwardRef(({ children, ...props }, ref) => (
+    <div ref={ref} {...props}>
+      {children}
+    </div>
+  )),
   Paper: ({ children, ...props }) => <div {...props}>{children}</div>,
   TextField: ({ onChange, value, onKeyPress, ...props }) => (
     <input
@@ -365,5 +369,25 @@ describe("AIChatbot Component", () => {
     await waitFor(() => {
       expect(mockScrollIntoView).toHaveBeenCalled();
     });
+  });
+
+  test("turns web and email addresses into links", async () => {
+    mockSendMessageToLLM.mockResolvedValue(
+      "Email a@b.com.\nMedium: https://medium.com/@LanceHebert"
+    );
+    render(<AIChatbot />);
+    fireEvent.click(screen.getByLabelText("chat"));
+    const input = screen.getByPlaceholderText(/Ask me about/);
+    fireEvent.change(input, { target: { value: "contact" } });
+    fireEvent.keyPress(input, { key: "Enter", code: "Enter", charCode: 13 });
+
+    expect(await screen.findByText("a@b.com")).toHaveAttribute(
+      "href",
+      "mailto:a@b.com"
+    );
+    expect(screen.getByText("medium.com/@LanceHebert")).toHaveAttribute(
+      "href",
+      "https://medium.com/@LanceHebert"
+    );
   });
 });

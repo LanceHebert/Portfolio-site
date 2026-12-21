@@ -1,262 +1,135 @@
-import {
-  sendMessageToLLM,
-  updateResumeContent,
-  checkRailwayStatus,
-} from "./llmService";
+import { sendMessageToLLM } from "./llmService";
+import { findTopics, NOT_COVERED, TOPICS } from "./chatAnswers";
 
-// Mock fetch globally
-global.fetch = jest.fn();
+const topicOf = (question) => findTopics(question)[0]?.id;
 
-describe("llmService", () => {
-  beforeEach(() => {
-    fetch.mockClear();
+describe("chat answers", () => {
+  test.each([
+    ["Tell me about your experience", "experience"],
+    ["What's his work history?", "experience"],
+    ["Where has Lance worked?", "experience"],
+    ["What does Lance do?", "alayacare"],
+    ["Where does he work now?", "alayacare"],
+    ["What is his current role?", "alayacare"],
+    ["Tell me about AlayaCare", "alayacare"],
+    ["What did he do at VOGLIO?", "voglio"],
+    ["What was his previous job?", "voglio"],
+    ["What are your technical skills?", "skills"],
+    ["What tools does he use?", "skills"],
+    ["Can he code?", "coding"],
+    ["What programming languages does he know?", "coding"],
+    ["Does he know React?", "coding"],
+    ["Does he have experience with SQL?", "data"],
+    ["Is he good with Excel?", "data"],
+    ["Does he know Python?", "unlistedSkill"],
+    ["Has he used C++?", "unlistedSkill"],
+    ["Any Power BI experience?", "unlistedSkill"],
+    ["Does Lance have Epic certification?", "epic"],
+    ["Has he worked with an EHR?", "epic"],
+    ["Is he a good fit for a healthcare analyst role?", "fit"],
+    ["Why should we hire Lance?", "fit"],
+    ["What are his strengths?", "fit"],
+    ["What is his biggest accomplishment?", "achievements"],
+    ["What are his weaknesses?", "weakness"],
+    ["Why did he leave physical therapy?", "careerChange"],
+    ["How did he get into tech?", "careerChange"],
+    ["What was the pandemic pivot?", "careerChange"],
+    ["Was he a physical therapist?", "clinical"],
+    ["What's his healthcare background?", "clinical"],
+    ["Has he worked with patients?", "clinical"],
+    ["Does he know HIPAA?", "compliance"],
+    ["What is his experience with PDGM?", "compliance"],
+    ["How many years of experience does he have?", "years"],
+    ["Can he gather requirements?", "requirements"],
+    ["Has he trained users?", "training"],
+    ["Is he a team player?", "teamwork"],
+    ["Does he have leadership experience?", "teamwork"],
+    ["What about accessibility?", "accessibility"],
+    ["What projects have you worked on?", "projects"],
+    ["What has he built?", "projects"],
+    ["Tell me about Pain Point", "painPoint"],
+    ["What is Duelist?", "duelist"],
+    ["What's Poddr?", "poddr"],
+    ["Tell me about the Chrome extension", "adSkipper"],
+    ["What degree does he have?", "education"],
+    ["Where did he go to school?", "education"],
+    ["Does he have any certifications?", "education"],
+    ["Where is Lance located?", "location"],
+    ["Where does he live?", "location"],
+    ["Does he work remotely?", "location"],
+    ["Would he relocate?", "relocation"],
+    ["What are his hobbies?", "interests"],
+    ["What does he do for fun?", "interests"],
+    ["Can I see your resume?", "resume"],
+    ["Can I see your résumé?", "resume"],
+    ["How can I contact you?", "contact"],
+    ["What's his email?", "contact"],
+    ["Is he looking for a job?", "availability"],
+    ["What is his salary expectation?", "salary"],
+    ["Does he need visa sponsorship?", "workAuthorization"],
+    ["How old is he?", "personal"],
+    ["Who is Lance?", "about"],
+    ["Tell me about yourself", "about"],
+    ["Are you a real person?", "bot"],
+    ["How was this site made?", "site"],
+    ["Hello", "greeting"],
+    ["What can I ask?", "greeting"],
+    ["Thanks!", "thanks"],
+    ["What's Lance's story?", "careerChange"],
+    ["What are his career goals?", "goals"],
+    ["What does he want to do next?", "goals"],
+    ["Does he have a license?", "license"],
+    ["Who are his clients?", "clients"],
+    ["What industries has he worked in?", "clients"],
+    ["Does he know AWS?", "coding"],
+    ["Which project is he most proud of?", "projects"],
+    ["What makes him different?", "fit"],
+    ["Is he good at communication?", "teamwork"],
+    ["What's he like to work with?", "teamwork"],
+    ["Why did he leave AlayaCare?", "weakness"],
+    ["whats his experiance", "experience"],
+    ["tell me his skils", "skills"],
+  ])("%s -> %s", (question, expected) => {
+    expect(topicOf(question)).toBe(expected);
   });
 
-  describe("sendMessageToLLM", () => {
-    test("should send message to Railway backend successfully", async () => {
-      fetch.mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({
-          response: "Test Railway response",
-        }),
-      });
-
-      const result = await sendMessageToLLM("Test message");
-
-      expect(result).toBe("Test Railway response");
-      expect(fetch).toHaveBeenCalledWith(
-        "https://portfolio-ai-backend-production-1fa0.up.railway.app/api/chat",
-        expect.objectContaining({
-          method: "POST",
-          headers: expect.objectContaining({
-            "Content-Type": "application/json",
-          }),
-          body: JSON.stringify({
-            message: "Test message",
-          }),
-        })
-      );
-    });
-
-    test("should handle Railway API errors gracefully", async () => {
-      fetch.mockResolvedValueOnce({
-        ok: false,
-        status: 500,
-      });
-
-      const result = await sendMessageToLLM("Test message");
-
-      expect(result).toBeDefined();
-      expect(typeof result).toBe("string");
-      expect(result).toContain("Lance");
-    });
-
-    test("should handle network errors gracefully", async () => {
-      fetch.mockRejectedValueOnce(new Error("Network error"));
-
-      const result = await sendMessageToLLM("Test message");
-
-      expect(result).toBeDefined();
-      expect(typeof result).toBe("string");
-      expect(result).toContain("Lance");
-    });
-
-    test("should return simulated response for experience questions", async () => {
-      fetch.mockRejectedValueOnce(new Error("API error"));
-
-      const result = await sendMessageToLLM("Tell me about your experience");
-
-      expect(result).toContain("AlayaCare");
-      expect(result).toContain("Senior Implementation Specialist");
-      expect(result).toContain("Physical Therapist");
-    });
-
-    test("should return simulated response for skills questions", async () => {
-      fetch.mockRejectedValueOnce(new Error("API error"));
-
-      const result = await sendMessageToLLM("What are your technical skills?");
-
-      expect(result).toContain("Core Skills");
-      expect(result).toContain("Ruby");
-      expect(result).toContain("JavaScript");
-    });
-
-    test("should return simulated response for projects questions", async () => {
-      fetch.mockRejectedValueOnce(new Error("API error"));
-
-      const result = await sendMessageToLLM(
-        "What projects have you worked on?"
-      );
-
-      expect(result).toContain("projects");
-      expect(result).toContain("React");
-      expect(result).toContain("Rails");
-    });
-
-    test("should return simulated response for contact questions", async () => {
-      fetch.mockRejectedValueOnce(new Error("API error"));
-
-      const result = await sendMessageToLLM("How can I contact you?");
-
-      expect(result).toContain("connect");
-      expect(result).toContain("LinkedIn");
-      expect(result).toContain("GitHub");
-    });
-
-    test("should return simulated response for interests questions", async () => {
-      fetch.mockRejectedValueOnce(new Error("API error"));
-
-      const result = await sendMessageToLLM("What are your interests?");
-
-      expect(result).toContain("passionate");
-      expect(result).toContain("Web3");
-      expect(result).toContain("technology");
-    });
-
-    test("should return simulated response for resume questions", async () => {
-      fetch.mockRejectedValueOnce(new Error("API error"));
-
-      const result = await sendMessageToLLM("Can I see your resume?");
-
-      expect(result).toContain("resume");
-      expect(result).toContain("/Lance-Hebert-Resume.pdf");
-    });
-
-    test("should return default response for unknown questions", async () => {
-      fetch.mockRejectedValueOnce(new Error("API error"));
-
-      const result = await sendMessageToLLM("Random question");
-
-      expect(result).toContain("AI assistant");
-      expect(result).toContain("professional background");
-    });
-
-    test("should handle empty messages", async () => {
-      fetch.mockRejectedValueOnce(new Error("API error"));
-
-      const result = await sendMessageToLLM("");
-
-      expect(result).toBeDefined();
-      expect(typeof result).toBe("string");
-    });
-
-    test("should handle null messages", async () => {
-      fetch.mockRejectedValueOnce(new Error("API error"));
-
-      const result = await sendMessageToLLM(null);
-
-      expect(result).toBeDefined();
-      expect(typeof result).toBe("string");
-    });
-
-    test("should handle undefined messages", async () => {
-      fetch.mockRejectedValueOnce(new Error("API error"));
-
-      const result = await sendMessageToLLM(undefined);
-
-      expect(result).toBeDefined();
-      expect(typeof result).toBe("string");
-    });
+  test("answers two broad topics asked together", () => {
+    expect(
+      findTopics("What are his skills and education?").map(({ id }) => id)
+    ).toEqual(["education", "skills"]);
   });
 
-  describe("checkRailwayStatus", () => {
-    test("should return true when Railway backend is available", () => {
-      const result = checkRailwayStatus();
+  test("every 'tell me more' link points to a real topic", () => {
+    const ids = TOPICS.map(({ id }) => id);
+    expect(new Set(ids).size).toBe(ids.length);
+    TOPICS.filter(({ more }) => more).forEach(({ more }) =>
+      expect(ids).toContain(more)
+    );
+  });
+});
 
-      expect(result).toBe(true);
-    });
+describe("sendMessageToLLM", () => {
+  test("answers without any network request", async () => {
+    global.fetch = jest.fn();
+    expect(await sendMessageToLLM("Tell me about AlayaCare")).toContain(
+      "Senior Implementation Specialist"
+    );
+    expect(global.fetch).not.toHaveBeenCalled();
   });
 
-  describe("updateResumeContent", () => {
-    test("should update resume content", () => {
-      const testContent = "Updated resume content";
-
-      updateResumeContent(testContent);
-
-      // Since the function updates a module-level variable, we can't easily test it
-      // But we can verify the function doesn't throw
-      expect(() => updateResumeContent(testContent)).not.toThrow();
-    });
-
-    test("should handle empty content", () => {
-      expect(() => updateResumeContent("")).not.toThrow();
-    });
-
-    test("should handle null content", () => {
-      expect(() => updateResumeContent(null)).not.toThrow();
-    });
+  test("follows up on 'tell me more'", async () => {
+    await sendMessageToLLM("What experience does he have?");
+    expect(await sendMessageToLLM("Tell me more")).toContain("AlayaCare");
+    expect(await sendMessageToLLM("yes please")).toContain("VOGLIO");
   });
 
-  describe("API delay simulation", () => {
-    test("should have a delay before API calls", async () => {
-      const startTime = Date.now();
-
-      fetch.mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({
-          response: "Test response",
-        }),
-      });
-
-      await sendMessageToLLM("Test message");
-
-      const endTime = Date.now();
-      const duration = endTime - startTime;
-
-      // Should have at least 1000ms delay (as specified in the service)
-      expect(duration).toBeGreaterThanOrEqual(1000);
-    });
+  test("says so when a question isn't covered", async () => {
+    expect(await sendMessageToLLM("What is the capital of France?")).toBe(
+      NOT_COVERED
+    );
   });
 
-  describe("Error handling edge cases", () => {
-    test("should handle malformed JSON response", async () => {
-      fetch.mockResolvedValueOnce({
-        ok: true,
-        json: async () => {
-          throw new Error("Invalid JSON");
-        },
-      });
-
-      const result = await sendMessageToLLM("Test message");
-
-      expect(result).toBeDefined();
-      expect(typeof result).toBe("string");
-    });
-
-    test("should handle response without expected fields", async () => {
-      fetch.mockResolvedValueOnce({
-        ok: true,
-        json: async () => ({}),
-      });
-
-      const result = await sendMessageToLLM("Test message");
-
-      expect(result).toBeDefined();
-      expect(typeof result).toBe("string");
-    });
-
-    test("should handle timeout scenarios", async () => {
-      fetch.mockImplementationOnce(
-        () =>
-          new Promise((resolve) =>
-            setTimeout(
-              () =>
-                resolve({
-                  ok: true,
-                  json: async () => ({
-                    response: "Delayed response",
-                  }),
-                }),
-              2000
-            )
-          )
-      );
-
-      const result = await sendMessageToLLM("Test message");
-
-      // Should fall back to simulated response due to timeout
-      expect(result).toBeDefined();
-      expect(typeof result).toBe("string");
-    }, 10000); // Increase timeout for this test
+  test.each(["", null, undefined])("handles %p", async (message) => {
+    expect(await sendMessageToLLM(message)).toBe(NOT_COVERED);
   });
 });
